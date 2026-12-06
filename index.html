@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es" data-sesion="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let's Be Friends · Conoce gente haciendo lo que te gusta</title>
+  <meta name="description" content="Planes presenciales en grupos reducidos. Tú eliges el plan, no la foto.">
+  <link rel="icon" href="img/logos/logo-azul.svg" type="image/svg+xml">
+  <!-- Todo el CSS de la web está en este único archivo -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Este mini script marca si hay sesión iniciada ANTES de dibujar la página,
+       para que no haya "parpadeo" entre la versión visitante y la de sesión. -->
+  <script>
+    try { if (localStorage.getItem("lbf_sesion") === "true") document.documentElement.setAttribute("data-sesion", "si"); } catch (e) {}
+  </script>
+</head>
+<body data-pagina="home">
+
+  <!-- ================= HEADER (igual en todas las páginas) ================= -->
+  <header class="header">
+    <div class="contenedor header__interior">
+      <a class="header__logo" href="index.html" aria-label="Let's Be Friends, ir al inicio">
+        <img src="img/logos/logo-azul.svg" alt="Let's Be Friends">
+      </a>
+
+      <!-- Menú principal. "Mis planes" solo aparece con sesión iniciada -->
+      <nav class="nav" aria-label="Principal">
+        <a href="descubrir.html">Descubrir</a>
+        <a href="crear-plan.html">Crear un plan</a>
+        <a href="#" data-solo="sesion">Mis planes</a> <!-- pendiente: página fase 2 -->
+      </nav>
+
+      <div class="header__acciones">
+        <a class="boton boton--contorno boton--pequeno" href="#">↓ Descargar app</a>
+
+        <!-- Visitante: botón Registrarse -->
+        <button class="boton boton--pequeno" data-solo="visitante" data-accion="registrarse">Registrarse</button>
+
+        <!-- Sesión iniciada: foto + Perfil -->
+        <div class="perfil" data-solo="sesion">
+          <button class="perfil__btn" aria-haspopup="true">
+            <span class="perfil__foto"><img src="img/fotos/avatar.jpg" alt=""></span>Perfil
+          </button>
+          <div class="perfil__menu">
+            <a href="#">Mi perfil</a> <!-- pendiente: página fase 2 -->
+            <button type="button" data-accion="salir">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO · solo visitante ============ -->
+    <section class="hero" data-solo="visitante">
+      <div class="contenedor hero__interior">
+        <div class="hero__texto">
+          <h1>Conoce gente haciendo<br>lo que <span class="resaltado">te gusta</span></h1>
+          <p>Planes presenciales en grupos reducidos.<br>Tú eliges el plan, no la foto.</p>
+          <div class="hero__botones">
+            <a class="boton" href="descubrir.html">Explorar planes</a>
+            <a class="boton boton--contorno" href="crear-plan.html">Crear un plan</a>
+          </div>
+        </div>
+        <!-- Collage de ilustraciones. Las posiciones se ajustan en el CSS (.m-verde, .m-sol...) -->
+        <div class="hero__arte" aria-hidden="true">
+          <img class="m-verde"    src="img/ilustraciones/ilust-13.svg" alt="">
+          <img class="m-estrella" src="img/ilustraciones/ilust-12.svg" alt="">
+          <img class="m-circulo"  src="img/ilustraciones/ilust-16.svg" alt="">
+          <img class="m-equis"    src="img/ilustraciones/ilust-17.svg" alt="">
+          <img class="m-sol"      src="img/ilustraciones/ilust-11.svg" alt="">
+          <img class="m-morado"   src="img/ilustraciones/ilust-14.svg" alt="">
+          <img class="m-flor"     src="img/ilustraciones/ilust-18.svg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SALUDO · solo sesión iniciada ============ -->
+    <section class="saludo" data-solo="sesion">
+      <div class="contenedor">
+        <h1>Hola, <span class="nombre">Gabriela!</span></h1>
+        <p>¿Qué plan te apetece hoy?</p>
+      </div>
+    </section>
+
+    <!-- ============ BUSCADOR (los dos estados) ============ -->
+    <section class="home-buscador">
+      <div class="contenedor">
+        <form class="buscador" id="buscador-home" role="search">
+        <div class="buscador__campo"><label class="solo-lectores" for="home-q">Qué plan buscas</label><input type="text" id="home-q" name="q" placeholder="¿Qué plan buscas?"></div>
+        <div class="buscador__campo"><label class="solo-lectores" for="home-u">Ubicación</label><input type="text" id="home-u" name="ubicacion" placeholder="Ubicación"></div>
+        <div class="buscador__campo"><label class="solo-lectores" for="home-f">Fecha</label><input type="text" class="campo-fecha" id="home-f" name="fecha" placeholder="Fecha"></div>
+        <div class="buscador__campo"><label class="solo-lectores" for="home-categoria">Categoría</label><select id="home-categoria" name="cat"></select></div>
+        <button class="boton" type="submit">Buscar</button>
+      </form>
+      </div>
+    </section>
+
+    <!-- ============ EXPLORA POR INTERESES ============ -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="seccion__cabecera"><h2>Explora por intereses</h2></div>
+        <!-- Cada categoría lleva a Descubrir ya filtrada -->
+        <div class="intereses">
+          <a class="interes" data-cat="arte" href="descubrir.html?cat=arte">Arte</a>
+          <a class="interes" data-cat="deporte" href="descubrir.html?cat=deporte">Deporte</a>
+          <a class="interes" data-cat="senderismo" href="descubrir.html?cat=senderismo">Senderismo</a>
+          <a class="interes" data-cat="juegos" href="descubrir.html?cat=juegos">Juegos</a>
+          <a class="interes" data-cat="cine" href="descubrir.html?cat=cine">Cine</a>
+          <a class="interes" data-cat="musica" href="descubrir.html?cat=musica">Música</a>
+          <a class="interes" data-cat="idiomas" href="descubrir.html?cat=idiomas">Idiomas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANES DESTACADOS ============ -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <h2>Planes destacados</h2>
+          <a class="enlace-flecha" href="descubrir.html">Ver todos →</a>
+        </div>
+        <!-- Las tarjetas las dibuja main.js (sección HOME) con los datos de PLANES -->
+        <div class="rejilla rejilla--4" id="destacados-visitante" data-solo="visitante"></div>
+        <div class="rejilla rejilla--2" id="destacados-sesion" data-solo="sesion"></div>
+      </div>
+    </section>
+
+    <!-- ============ ¿CÓMO FUNCIONA? · solo visitante ============ -->
+    <section class="como" data-solo="visitante">
+      <div class="contenedor">
+        <h2>¿Cómo funciona?</h2>
+        <div class="pasos">
+          <div class="paso"><span class="paso__numero">1</span><h3>Verifica tu perfil</h3><p>Todos los perfiles están verificados.</p></div>
+          <div class="paso"><span class="paso__numero">2</span><h3>Elige un plan</h3><p>Por interés, fecha y ubicación.</p></div>
+          <div class="paso"><span class="paso__numero">3</span><h3>Conoce al grupo</h3><p>Ve quién irá y chatea antes.</p></div>
+        </div>
+        <a class="enlace-flecha" href="#">Más información →</a> <!-- pendiente: página fase 2 -->
+      </div>
+    </section>
+
+    <!-- ============ TE PODRÍA INTERESAR · solo sesión ============ -->
+    <section class="seccion" data-solo="sesion">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <h2>Te podría interesar</h2>
+          <a class="enlace-flecha" href="descubrir.html">Ver más →</a>
+        </div>
+        <div class="rejilla rejilla--4" id="te-podria-interesar"></div>
+      </div>
+    </section>
+
+    <!-- ============ TUS PLANES PASADOS · solo sesión ============ -->
+    <section class="seccion" data-solo="sesion">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <h2>Tus planes pasados</h2>
+          <a class="enlace-flecha" href="#">Ver todos →</a>
+        </div>
+        <div class="rejilla rejilla--4" id="planes-pasados"></div>
+      </div>
+    </section>
+
+    <!-- ============ BANNER FINAL ============ -->
+    <section class="home-banner">
+      <div class="contenedor">
+        <div class="banner">
+          <img class="banner__mascota banner__mascota--izq" data-solo="visitante" src="img/ilustraciones/ilust-13.svg" alt="" style="transform: rotate(180deg); height: 80%; bottom: auto; top: 0;">
+          <img class="banner__mascota banner__mascota--der" data-solo="visitante" src="img/ilustraciones/ilust-15.svg" alt="" style="bottom: -12%;">
+          <img class="banner__mascota banner__mascota--izq" data-solo="sesion" src="img/ilustraciones/ilust-11.svg" alt="" style="left: 10%; bottom: -8%;">
+          <h2>¿Tienes un plan en mente?</h2>
+          <a class="boton" href="crear-plan.html">Crear un plan</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER (igual en todas las páginas) ================= -->
+  <footer class="footer">
+    <div class="contenedor footer__interior">
+      <a class="footer__logo" href="index.html"><img src="img/logos/logo-negro.svg" alt="Let's Be Friends"></a>
+      <div>
+        <h4>Conócenos</h4>
+        <ul>
+          <li><a href="#">Sobre Let's Be Friends</a></li>
+          <li><a href="#">Cómo funciona</a></li>
+          <li><a href="#">Normas de convivencia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Seguridad</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón de DEMO: alterna visitante/sesión. Bórralo cuando la web esté lista. -->
+  <button class="demo-sesion" type="button"></button>
+
+  <!-- Todo el JavaScript de la web está en este único archivo -->
+  <script src="js/main.js"></script>
+</body>
+</html>

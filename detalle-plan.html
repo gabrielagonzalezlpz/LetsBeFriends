@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" data-sesion="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle del plan · Let's Be Friends</title>
+  <meta name="description" content="Información del plan, quién irá y cómo llegar.">
+  <link rel="icon" href="img/logos/logo-azul.svg" type="image/svg+xml">
+  <!-- Leaflet: librería gratuita de mapas (se carga desde internet) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <!-- Todo el CSS de la web está en este único archivo -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Este mini script marca si hay sesión iniciada ANTES de dibujar la página,
+       para que no haya "parpadeo" entre la versión visitante y la de sesión. -->
+  <script>
+    try { if (localStorage.getItem("lbf_sesion") === "true") document.documentElement.setAttribute("data-sesion", "si"); } catch (e) {}
+  </script>
+</head>
+<body data-pagina="detalle">
+
+  <!-- ================= HEADER (igual en todas las páginas) ================= -->
+  <header class="header">
+    <div class="contenedor header__interior">
+      <a class="header__logo" href="index.html" aria-label="Let's Be Friends, ir al inicio">
+        <img src="img/logos/logo-azul.svg" alt="Let's Be Friends">
+      </a>
+
+      <!-- Menú principal. "Mis planes" solo aparece con sesión iniciada -->
+      <nav class="nav" aria-label="Principal">
+        <a href="descubrir.html">Descubrir</a>
+        <a href="crear-plan.html">Crear un plan</a>
+        <a href="#" data-solo="sesion">Mis planes</a> <!-- pendiente: página fase 2 -->
+      </nav>
+
+      <div class="header__acciones">
+        <a class="boton boton--contorno boton--pequeno" href="#">↓ Descargar app</a>
+
+        <!-- Visitante: botón Registrarse -->
+        <button class="boton boton--pequeno" data-solo="visitante" data-accion="registrarse">Registrarse</button>
+
+        <!-- Sesión iniciada: foto + Perfil -->
+        <div class="perfil" data-solo="sesion">
+          <button class="perfil__btn" aria-haspopup="true">
+            <span class="perfil__foto"><img src="img/fotos/avatar.jpg" alt=""></span>Perfil
+          </button>
+          <div class="perfil__menu">
+            <a href="#">Mi perfil</a> <!-- pendiente: página fase 2 -->
+            <button type="button" data-accion="salir">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+      <a class="volver" href="descubrir.html">← Volver a Descubrir</a>
+      <!-- Todo este bloque lo dibuja main.js (sección DETALLE) según el plan que venga en la URL (?id=...) -->
+      <div id="detalle"></div>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER (igual en todas las páginas) ================= -->
+  <footer class="footer">
+    <div class="contenedor footer__interior">
+      <a class="footer__logo" href="index.html"><img src="img/logos/logo-negro.svg" alt="Let's Be Friends"></a>
+      <div>
+        <h4>Conócenos</h4>
+        <ul>
+          <li><a href="#">Sobre Let's Be Friends</a></li>
+          <li><a href="#">Cómo funciona</a></li>
+          <li><a href="#">Normas de convivencia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Seguridad</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet (mapas). Debe ir ANTES de main.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Botón de DEMO: alterna visitante/sesión. Bórralo cuando la web esté lista. -->
+  <button class="demo-sesion" type="button"></button>
+
+  <!-- Todo el JavaScript de la web está en este único archivo -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+LET'S BE FRIENDS · WEB (FASE 1)
+================================
+
+PÁGINAS INCLUIDAS
+  index.html          Home (versión visitante y versión con sesión iniciada)
+  descubrir.html      Descubrir (lista / mapa, filtros)
+  detalle-plan.html   Detalle del plan (se abre con ?id=nombre-del-plan)
+  crear-plan.html     Crear un plan (con vista previa en vivo)
+
+CARPETAS
+  css/estilos.css     TODO el CSS (secciones 0 a 6, con comentarios)
+  js/main.js          TODO el JavaScript (secciones 0 a 6, con comentarios)
+  img/logos           Logos con el espacio sobrante recortado
+  img/ilustraciones   Las 8 mascotas (ilust-11 a ilust-18)
+  img/fotos           Fotos de los planes y tu foto de perfil
+  fonts               AQUÍ debes poner Coolvetica (ver abajo)
+
+CÓMO VERLA EN TU COMPUTADORA
+  1. Abre la carpeta lets-be-friends en VS Code (Archivo > Abrir carpeta).
+  2. Instala la extensión "Live Server" (Ritwick Dey).
+  3. Clic derecho sobre index.html > "Open with Live Server".
+  Cada vez que guardes (Ctrl+S) la página se actualiza sola.
+
+COOLVETICA
+  Copia tu archivo de la fuente en la carpeta fonts con uno de estos nombres:
+  Coolvetica-Rg.woff2, Coolvetica-Rg.otf o Coolvetica-Rg.ttf
+  Mientras no esté, los títulos se ven con una fuente de reserva más delgada.
+  Revisa la licencia: algunas fuentes gratuitas no permiten usarse en web
+  publicada. Helvetica se usa si el equipo la tiene (Mac); en Windows
+  se usa Arial automáticamente.
+
+QUÉ CAMBIAR Y DÓNDE
+  - Colores y tipografías:   css/estilos.css, SECCIÓN 0 (variables)
+  - Planes de ejemplo:       js/main.js, SECCIÓN 0 (lista PLANES)
+  - Textos de cada página:   directamente en el .html
+  - Posición de las mascotas del Home: css, SECCIÓN 3 (.m-verde, .m-sol...)
+
+COSAS SIMULADAS (no hay servidor en GitHub Pages)
+  - Registrarse / Perfil / sesión: el botón "Registrarse" simula iniciar sesión.
+  - Unirme al plan, Guardar, chat y planes creados: se guardan solo en el
+    navegador de quien los usa (localStorage).
+  - El botón negro "Demo" abajo a la izquierda alterna visitante / con sesión.
+    Bórralo (la línea <button class="demo-sesion">) antes de publicar.
+  - Las fechas de los planes son de ejemplo; edítalas en main.js.
+
+MAPAS
+  Usan Leaflet + OpenStreetMap y necesitan internet. Sin conexión se muestra
+  un aviso en lugar del mapa. No pude probarlos con mapa real desde mi entorno,
+  así que revísalos tú con Live Server.
+
+ENLACES PENDIENTES (FASE 2)
+  Mis planes, Perfil, Descargar app, páginas del footer, "Más información",
+  "Ver grupo" y "Ver todos" de planes pasados apuntan a "#" por ahora.
+
+ANTES DE PUBLICAR (GitHub Pages)
+  - Imágenes: las fotos de GTA VI, Hunger Games, Taylor Swift y Avengers
+    tienen derechos de autor. Para un trabajo académico privado no hay
+    problema, pero en una web pública conviene cambiarlas por fotos propias
+    o libres (Unsplash, Pexels).
+  - Tu foto de perfil (img/fotos/avatar.jpg) quedaría pública. Cámbiala por
+    una ilustración si no quieres eso.

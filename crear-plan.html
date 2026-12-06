@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es" data-sesion="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear un plan · Let's Be Friends</title>
+  <meta name="description" content="Crea un plan y encuentra a quién quiera unirse.">
+  <link rel="icon" href="img/logos/logo-azul.svg" type="image/svg+xml">
+  <!-- Leaflet: librería gratuita de mapas (se carga desde internet) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <!-- Todo el CSS de la web está en este único archivo -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Este mini script marca si hay sesión iniciada ANTES de dibujar la página,
+       para que no haya "parpadeo" entre la versión visitante y la de sesión. -->
+  <script>
+    try { if (localStorage.getItem("lbf_sesion") === "true") document.documentElement.setAttribute("data-sesion", "si"); } catch (e) {}
+  </script>
+</head>
+<body data-pagina="crear">
+
+  <!-- ================= HEADER (igual en todas las páginas) ================= -->
+  <header class="header">
+    <div class="contenedor header__interior">
+      <a class="header__logo" href="index.html" aria-label="Let's Be Friends, ir al inicio">
+        <img src="img/logos/logo-azul.svg" alt="Let's Be Friends">
+      </a>
+
+      <!-- Menú principal. "Mis planes" solo aparece con sesión iniciada -->
+      <nav class="nav" aria-label="Principal">
+        <a href="descubrir.html">Descubrir</a>
+        <a href="crear-plan.html" class="activo">Crear un plan</a>
+        <a href="#" data-solo="sesion">Mis planes</a> <!-- pendiente: página fase 2 -->
+      </nav>
+
+      <div class="header__acciones">
+        <a class="boton boton--contorno boton--pequeno" href="#">↓ Descargar app</a>
+
+        <!-- Visitante: botón Registrarse -->
+        <button class="boton boton--pequeno" data-solo="visitante" data-accion="registrarse">Registrarse</button>
+
+        <!-- Sesión iniciada: foto + Perfil -->
+        <div class="perfil" data-solo="sesion">
+          <button class="perfil__btn" aria-haspopup="true">
+            <span class="perfil__foto"><img src="img/fotos/avatar.jpg" alt=""></span>Perfil
+          </button>
+          <div class="perfil__menu">
+            <a href="#">Mi perfil</a> <!-- pendiente: página fase 2 -->
+            <button type="button" data-accion="salir">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pagina-titulo">
+      <div class="contenedor">
+        <h1>Crear un plan</h1>
+        <p>Cuéntanos qué quieres hacer y quién puede unirse.</p>
+      </div>
+    </section>
+
+    <div class="contenedor crear__grid">
+
+      <!-- ============ FORMULARIO ============ -->
+      <div>
+        <form class="formulario" id="form-crear" novalidate>
+
+          <div class="campo">
+            <label for="c-nombre">Nombre del plan</label>
+            <input type="text" id="c-nombre" maxlength="60" placeholder="Ej. Hagamos cerámica juntos!">
+            <span class="campo__error">Escribe un nombre para tu plan.</span>
+          </div>
+
+          <div class="campo">
+            <span class="etiqueta-campo" id="c-cat-label">Categoría</span>
+            <div class="categorias-elegir" id="c-categorias" role="group" aria-labelledby="c-cat-label"></div>
+            <span class="campo__error">Elige una categoría.</span>
+          </div>
+
+          <div class="campo">
+            <span class="etiqueta-campo">Máximo de participantes</span>
+            <div class="contador">
+              <button type="button" id="c-menos" aria-label="Menos personas">−</button>
+              <output id="c-personas">6</output>
+              <button type="button" id="c-mas" aria-label="Más personas">+</button>
+            </div>
+            <span class="campo__ayuda">Grupos reducidos: entre 2 y 30 personas contándote a ti.</span>
+          </div>
+
+          <div class="campo">
+            <label for="c-descripcion">Descripción</label>
+            <textarea id="c-descripcion" maxlength="500" placeholder="¿Qué van a hacer? ¿Qué deben llevar?"></textarea>
+            <span class="campo__error">Cuéntanos un poco de qué va el plan.</span>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label for="c-fecha">Fecha</label>
+              <input type="date" id="c-fecha">
+              <span class="campo__error">Elige una fecha.</span>
+            </div>
+            <div class="campo">
+              <label for="c-hora">Hora</label>
+              <input type="time" id="c-hora">
+              <span class="campo__error">Elige una hora.</span>
+            </div>
+            <div class="campo">
+              <label for="c-duracion">Duración</label>
+              <select id="c-duracion">
+                <option>1 hora</option><option>2 horas</option><option selected>3 horas</option><option>Media jornada</option><option>Todo el día</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="c-lugar">Lugar</label>
+            <input type="text" id="c-lugar" placeholder="Ej. Potsdamer Platz, Berlín">
+            <span class="campo__error">Indica dónde será el plan.</span>
+            <span class="campo__ayuda">Opcional: haz clic en el mapa para marcar el punto exacto.</span>
+            <div class="mapa" id="mapa-crear"></div>
+          </div>
+
+          <div class="campo">
+            <label class="interruptor">
+              <input type="checkbox" id="c-recurrente">
+              <span class="interruptor__pista"></span>
+              <span><strong>Plan recurrente</strong></span>
+            </label>
+          </div>
+          <div class="campo" id="bloque-frecuencia">
+            <label for="c-frecuencia">Frecuencia</label>
+            <select id="c-frecuencia"><option>Cada semana</option><option>Cada dos semanas</option><option>Cada mes</option></select>
+          </div>
+
+          <div class="campo">
+            <label for="c-imagen">Imagen (opcional)</label>
+            <input type="file" id="c-imagen" accept="image/*">
+            <span class="campo__ayuda">Si no subes una, usamos la ilustración de la categoría. La imagen no sale de tu navegador.</span>
+          </div>
+
+          <div class="formulario__botones">
+            <button type="button" class="boton boton--contorno" id="btn-previa">Ver vista previa</button>
+            <button type="submit" class="boton">Publicar plan</button>
+          </div>
+        </form>
+
+        <!-- Mensaje de éxito (se muestra al publicar) -->
+        <div class="exito" id="exito">
+          <h2>Tu plan está publicado!</h2>
+          <p>Ya aparece en Descubrir. (En esta versión de demostración se guarda solo en tu navegador.)</p>
+          <a class="boton" href="descubrir.html">Ver mi plan</a>
+        </div>
+      </div>
+
+      <!-- ============ VISTA PREVIA EN VIVO ============ -->
+      <aside class="previa" id="previa">
+        <h2>Así se verá tu plan</h2>
+        <div id="previa-tarjeta"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER (igual en todas las páginas) ================= -->
+  <footer class="footer">
+    <div class="contenedor footer__interior">
+      <a class="footer__logo" href="index.html"><img src="img/logos/logo-negro.svg" alt="Let's Be Friends"></a>
+      <div>
+        <h4>Conócenos</h4>
+        <ul>
+          <li><a href="#">Sobre Let's Be Friends</a></li>
+          <li><a href="#">Cómo funciona</a></li>
+          <li><a href="#">Normas de convivencia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Seguridad</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet (mapas). Debe ir ANTES de main.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Botón de DEMO: alterna visitante/sesión. Bórralo cuando la web esté lista. -->
+  <button class="demo-sesion" type="button"></button>
+
+  <!-- Todo el JavaScript de la web está en este único archivo -->
+  <script src="js/main.js"></script>
+</body>
+</html>

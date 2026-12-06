@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" data-sesion="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descubrir planes · Let's Be Friends</title>
+  <meta name="description" content="Encuentra planes presenciales por interés, fecha y ubicación.">
+  <link rel="icon" href="img/logos/logo-azul.svg" type="image/svg+xml">
+  <!-- Leaflet: librería gratuita de mapas (se carga desde internet) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <!-- Todo el CSS de la web está en este único archivo -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Este mini script marca si hay sesión iniciada ANTES de dibujar la página,
+       para que no haya "parpadeo" entre la versión visitante y la de sesión. -->
+  <script>
+    try { if (localStorage.getItem("lbf_sesion") === "true") document.documentElement.setAttribute("data-sesion", "si"); } catch (e) {}
+  </script>
+</head>
+<body data-pagina="descubrir">
+
+  <!-- ================= HEADER (igual en todas las páginas) ================= -->
+  <header class="header">
+    <div class="contenedor header__interior">
+      <a class="header__logo" href="index.html" aria-label="Let's Be Friends, ir al inicio">
+        <img src="img/logos/logo-azul.svg" alt="Let's Be Friends">
+      </a>
+
+      <!-- Menú principal. "Mis planes" solo aparece con sesión iniciada -->
+      <nav class="nav" aria-label="Principal">
+        <a href="descubrir.html" class="activo">Descubrir</a>
+        <a href="crear-plan.html">Crear un plan</a>
+        <a href="#" data-solo="sesion">Mis planes</a> <!-- pendiente: página fase 2 -->
+      </nav>
+
+      <div class="header__acciones">
+        <a class="boton boton--contorno boton--pequeno" href="#">↓ Descargar app</a>
+
+        <!-- Visitante: botón Registrarse -->
+        <button class="boton boton--pequeno" data-solo="visitante" data-accion="registrarse">Registrarse</button>
+
+        <!-- Sesión iniciada: foto + Perfil -->
+        <div class="perfil" data-solo="sesion">
+          <button class="perfil__btn" aria-haspopup="true">
+            <span class="perfil__foto"><img src="img/fotos/avatar.jpg" alt=""></span>Perfil
+          </button>
+          <div class="perfil__menu">
+            <a href="#">Mi perfil</a> <!-- pendiente: página fase 2 -->
+            <button type="button" data-accion="salir">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pagina-titulo">
+      <div class="contenedor">
+        <h1>Descubrir planes</h1>
+        <p>Filtra por interés, ubicación y fecha. Míralos en lista o en el mapa.</p>
+      </div>
+    </section>
+
+    <!-- ============ FILTROS ============ -->
+    <section class="filtros contenedor">
+      <form class="buscador" id="buscador-descubrir" role="search">
+        <div class="buscador__campo"><label class="solo-lectores" for="filtro-texto">Qué plan buscas</label><input type="text" id="filtro-texto" placeholder="¿Qué plan buscas?"></div>
+        <div class="buscador__campo"><label class="solo-lectores" for="filtro-ubicacion">Ubicación</label><input type="text" id="filtro-ubicacion" placeholder="Ubicación (ej. Berlín)"></div>
+        <div class="buscador__campo"><label class="solo-lectores" for="filtro-fecha">Fecha</label><input type="text" class="campo-fecha" id="filtro-fecha" placeholder="Fecha"></div>
+        <button class="boton" type="submit">Buscar</button>
+      </form>
+
+      <div class="filtros__fila">
+        <!-- Chips de categoría: los crea main.js -->
+        <div class="filtros__fila" id="filtro-chips"></div>
+        <!-- Lista | Mapa -->
+        <div class="vista" role="group" aria-label="Tipo de vista">
+          <button type="button" class="activo" data-vista="lista">Lista</button>
+          <button type="button" data-vista="mapa">Mapa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULTADOS ============ -->
+    <section class="contenedor">
+      <p class="resultados-info" id="resultados-info" aria-live="polite"></p>
+      <!-- Si la clase "modo-mapa" está puesta, se ve lista a la izquierda y mapa a la derecha -->
+      <div class="descubrir__cuerpo" id="descubrir-cuerpo">
+        <div class="rejilla rejilla--4" id="descubrir-lista"></div>
+        <div class="mapa" id="mapa-descubrir"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER (igual en todas las páginas) ================= -->
+  <footer class="footer">
+    <div class="contenedor footer__interior">
+      <a class="footer__logo" href="index.html"><img src="img/logos/logo-negro.svg" alt="Let's Be Friends"></a>
+      <div>
+        <h4>Conócenos</h4>
+        <ul>
+          <li><a href="#">Sobre Let's Be Friends</a></li>
+          <li><a href="#">Cómo funciona</a></li>
+          <li><a href="#">Normas de convivencia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Seguridad</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet (mapas). Debe ir ANTES de main.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Botón de DEMO: alterna visitante/sesión. Bórralo cuando la web esté lista. -->
+  <button class="demo-sesion" type="button"></button>
+
+  <!-- Todo el JavaScript de la web está en este único archivo -->
+  <script src="js/main.js"></script>
+</body>
+</html>

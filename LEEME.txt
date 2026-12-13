@@ -28,7 +28,7 @@ CÓMO VERLA
   (También funciona abriendo index.html directamente, pero con Live Server
   los mapas y todo lo demás se comportan como en una web real.)
 
-COOLVETICA
+COOLVETICA (ya enlazada desde Adobe Fonts: use.typekit.net/ebl0obv.css; el proyecto de Adobe debe incluir el dominio donde se publique)
   No venía en tu ZIP. Copia el archivo a la carpeta fonts con uno de estos
   nombres: Coolvetica-Rg.woff2, Coolvetica-Rg.otf o Coolvetica-Rg.ttf.
   Sin él, los títulos usan Helvetica/Arial. Revisa la licencia si algún día

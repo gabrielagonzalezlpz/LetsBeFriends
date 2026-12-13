@@ -72,7 +72,7 @@
   --blanco: #ffffff;
 
   /* Tipografías */
-  --fuente-titulos: "Coolvetica", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fuente-titulos: "coolvetica", "Coolvetica", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --fuente-texto: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   /* Medidas */
@@ -110,7 +110,7 @@ button { cursor: pointer; }
 /* Todos los títulos usan Coolvetica */
 h1, h2, h3, .titulo {
   font-family: var(--fuente-titulos);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.1;
   margin: 0;
 }

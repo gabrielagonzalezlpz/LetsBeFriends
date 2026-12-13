@@ -79,7 +79,8 @@
   --ancho-max: 1280px;      /* ancho máximo del contenido */
   --margen: 28px;           /* margen lateral */
   --radio-tarjeta: 14px;
-  --alto-header: 76px;
+  --alto-header: 92px;
+  --alto-logo: 64px;      /* tamaño del logo de la cabecera */
 }
 
 
@@ -162,8 +163,8 @@ html[data-sesion="no"] [data-solo="sesion"]    { display: none !important; }
   height: var(--alto-header);
 }
 .header__logo { display: block; flex: none; }
-.header__logo img { height: 44px; width: auto; }
-.logo--isotipo { display: none; height: 40px !important; }   /* solo en móvil */
+.header__logo img { height: var(--alto-logo); width: auto; }
+.logo--isotipo { display: none; height: 48px !important; }   /* solo en móvil */
 
 /* El menú principal va centrado entre el logo y los botones */
 .nav { display: flex; gap: 48px; margin: 0 auto; }
@@ -1123,3 +1124,7 @@ html[data-sesion="no"] [data-solo="sesion"]    { display: none !important; }
 @media (max-width: 560px) { .enlace-simple { display: none; } }
 .descubrir__cuerpo.modo-mapa .tarjeta__foto { align-self: flex-start; height: 110px; min-height: 0; }
 @media (max-width: 900px) { .hero__caja { padding-bottom: 26px; } }
+
+/* Copyright del footer */
+.footer__copy { grid-column: 1 / -1; border-top: 1px solid var(--gris-borde); padding-top: 18px; margin-top: 10px; font-size: 13px; color: var(--footer-titulo); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.footer__copy .sep { color: var(--gris); }

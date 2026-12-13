@@ -521,7 +521,7 @@ function iniciarDescubrir() {
   const f = $("#form-buscador");
   const estado = {
     q: leerParametro("q"), lugar: leerParametro("lugar"), fecha: leerParametro("fecha"),
-    cat: leerParametro("cat"), orden: "proximos", vista: "lista", visibles: 9,
+    cats: leerParametro("cat") ? leerParametro("cat").split(",") : [], orden: "proximos", vista: "lista", visibles: 9,
     libres: false, recurrentes: false, semana: false
   };
   f.elements.q.value = estado.q; f.elements.lugar.value = estado.lugar; f.elements.fecha.value = estado.fecha;
@@ -537,7 +537,7 @@ function iniciarDescubrir() {
   function filtrar() {
     const q = normalizar(estado.q), l = normalizar(estado.lugar);
     const lista = todosLosPlanes().filter(esFuturo).filter(function (p) {
-      if (estado.cat && p.cat !== estado.cat) return false;
+      if (estado.cats.length && estado.cats.indexOf(p.cat) === -1) return false;
       if (q && normalizar(p.titulo + " " + p.descripcion + " " + CATEGORIAS[p.cat].nombre).indexOf(q) === -1) return false;
       if (l && normalizar(p.lugar).indexOf(l) === -1) return false;
       if (estado.fecha && isoDe(fechaDe(p)) !== estado.fecha) return false;
@@ -556,7 +556,7 @@ function iniciarDescubrir() {
 
   function pintar() {
     const lista = filtrar();
-    $$("[data-cat-filtro]", chips).forEach(function (b) { b.classList.toggle("activo", b.getAttribute("data-cat-filtro") === estado.cat); });
+    $$("[data-cat-filtro]", chips).forEach(function (b) { const k = b.getAttribute("data-cat-filtro"); const on = k === "" ? estado.cats.length === 0 : estado.cats.indexOf(k) !== -1; b.classList.toggle("activo", on); b.setAttribute("aria-pressed", on); });
     $("#resultados-info").textContent = lista.length + (lista.length === 1 ? " plan encontrado" : " planes encontrados");
     const cuerpo = $("#cuerpo");
     const modoMapa = estado.vista === "mapa";
@@ -597,7 +597,12 @@ function iniciarDescubrir() {
 
   chips.addEventListener("click", function (e) {
     const b = e.target.closest("[data-cat-filtro]"); if (!b) return;
-    estado.cat = b.getAttribute("data-cat-filtro"); estado.visibles = 9; pintar();
+    const k = b.getAttribute("data-cat-filtro");
+    /* "Todos" borra la selección; cada categoría se activa o desactiva por separado */
+    if (k === "") estado.cats = [];
+    else if (estado.cats.indexOf(k) === -1) estado.cats.push(k);
+    else estado.cats = estado.cats.filter(function (x) { return x !== k; });
+    estado.visibles = 9; pintar();
   });
 
   /* Menús desplegables */

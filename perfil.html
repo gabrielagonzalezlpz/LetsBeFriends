@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" data-sesion="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil · Let's Be Friends</title>
+  <meta name="description" content="Conoce gente haciendo lo que te gusta: planes presenciales en grupos reducidos.">
+  <link rel="icon" type="image/svg+xml" href="img/logos/isotipo.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="perfil">
+<header class="header">
+  <div class="contenedor header__interior">
+    <a class="header__logo" href="index.html" aria-label="Let's Be Friends, inicio">
+      <img class="logo--completo" src="img/logos/logo-azul.svg" alt="Let's Be Friends">
+      <img class="logo--isotipo" src="img/logos/isotipo.svg" alt="">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="descubrir.html">Descubrir</a>
+      <a href="crear-plan.html">Crear un plan</a>
+      <a href="mis-planes.html">Mis planes</a>
+    </nav>
+    <div class="header__acciones">
+      <button class="boton boton--contorno boton--pequeno" type="button" data-accion="app">↓ Descargar app</button>
+      <span data-solo="visitante" style="display:contents">
+        <a class="enlace-simple" href="acceso.html">Iniciar sesión</a>
+        <a class="boton boton--pequeno" href="acceso.html?modo=registro">Registrarse</a>
+      </span>
+      <div class="perfil" data-solo="sesion">
+        <button class="perfil__btn" type="button" aria-haspopup="true"><span class="perfil__foto"></span><span class="texto">Perfil</span></button>
+        <div class="perfil__menu">
+          <a href="perfil.html">Mi perfil</a>
+          <a href="mis-planes.html">Mis planes</a>
+          <button type="button" data-accion="salir">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<main>
+<div class="contenedor"><div id="perfil-app"></div></div>
+</main>
+<footer class="footer">
+  <div class="contenedor">
+    <div class="footer__interior">
+      <a class="footer__logo" href="index.html" aria-label="Let's Be Friends, inicio"><img src="img/logos/logo-negro.svg" alt="Let's Be Friends"></a>
+      <div><h4>Conócenos</h4><ul>
+        <li><a href="sobre.html">Sobre Let's Be Friends</a></li>
+        <li><a href="como-funciona.html">Cómo funciona</a></li>
+        <li><a href="normas.html">Normas de convivencia</a></li></ul></div>
+      <div><h4>Ayuda</h4><ul>
+        <li><a href="seguridad.html">Seguridad</a></li>
+        <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+        <li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="footer__redes" style="grid-column:1/-1">
+        <a href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- Botón de demostración: borrar junto con su código en main.js al publicar la web real -->
+<button class="demo-sesion" type="button"></button>
+<script src="js/main.js"></script>
+</body>
+</html>
